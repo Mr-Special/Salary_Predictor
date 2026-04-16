@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salary Predictor AI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <!-- Interactive Background Canvas -->
+    <canvas id="bg-canvas"></canvas>
+
+    <div class="glass-container">
+        <div class="header">
+            <div class="logo-mark">AI</div>
+            <h1>Salary Predictor</h1>
+            <p>Compute your market value with advanced machine learning.</p>
+        </div>
+        
+        <form id="prediction-form">
+            <div class="grid-layout">
+                <div class="input-group">
+                    <label for="age">Age</label>
+                    <input type="number" id="age" name="age" step="0.1" placeholder="e.g. 28" required>
+                </div>
+                <div class="input-group">
+                    <label for="experience">Experience (Years)</label>
+                    <input type="number" id="experience" name="experience" step="0.1" placeholder="e.g. 5.5" required>
+                </div>
+            </div>
+            
+            <div class="grid-layout">
+                <div class="input-group">
+                    <label for="education">Education</label>
+                    <div class="select-wrapper">
+                        <select id="education" name="education" required>
+                            <option value="High School">High School</option>
+                            <option value="Bachelor's" selected>Bachelor's Degree</option>
+                            <option value="Master's">Master's Degree</option>
+                            <option value="PhD">PhD</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label for="work_setup">Workspace</label>
+                    <div class="select-wrapper">
+                        <select id="work_setup" name="work_setup" required>
+                            <option value="Remote">Remote</option>
+                            <option value="Hybrid" selected>Hybrid</option>
+                            <option value="On-site">On-site</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="field">Industry Field</label>
+                <div class="select-wrapper">
+                    <select id="field" name="field" required>
+                        <option value="Tech">Technology / Software</option>
+                        <option value="Data" selected>Data / AI</option>
+                        <option value="Design">Product / UX Design</option>
+                        <option value="Marketing">Marketing / Growth</option>
+                        <option value="Sales">Sales / Business Dev</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="grid-layout">
+                <div class="input-group">
+                    <label for="gender">Gender</label>
+                    <div class="select-wrapper">
+                        <select id="gender" name="gender" required>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other / Prefer not to say</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label for="country">Region</label>
+                    <div class="select-wrapper">
+                        <select id="country" name="country" required>
+                            <option value="USA">United States</option>
+                            <option value="UK">United Kingdom</option>
+                            <option value="Canada">Canada</option>
+                            <option value="Australia">Australia</option>
+                            <option value="India" selected>India</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" id="submit-btn" class="glow-on-hover">
+                <span class="btn-text">Generate Prediction</span>
+            </button>
+        </form>
+        
+        <div id="result-container" class="hidden">
+            <h2 id="result-text">$0</h2>
+        </div>
+    </div>
+    
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
